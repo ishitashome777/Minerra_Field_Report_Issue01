@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>Minerra Field Report: Issue 01 | June 2026</title>
+<style>
+  body, table, td, p, a, li { -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; margin:0; padding:0; }
+  table, td { mso-table-lspace:0pt; mso-table-rspace:0pt; border-collapse:collapse; }
+  img { border:0; line-height:100%; outline:none; text-decoration:none; display:block; }
+  body { background-color:#EBEBEB; font-family:Georgia,'Times New Roman',serif; }
+  .email-wrapper { background:#EBEBEB; padding:32px 0; }
+  .email-container { max-width:640px; margin:0 auto; background:#ffffff; }
+
+  /* Logo bar */
+  .logo-bar { background:#ffffff; padding:20px 40px; border-bottom:3px solid #D9EE55; }
+
+  /* Header */
+  .header { background:#1F2285; padding:28px 40px; }
+  .header-eyebrow { font-family:Arial,Helvetica,sans-serif; font-size:9px; font-weight:800; letter-spacing:0.28em; text-transform:uppercase; color:#D9EE55; margin-bottom:6px; }
+  .header-rule { width:20px; height:2px; background:#D9EE55; margin-bottom:12px; }
+  .header-title { font-family:Georgia,'Times New Roman',serif; font-size:26px; font-style:italic; color:#ffffff; line-height:1.3; margin-bottom:10px; }
+  .header-meta { font-family:Arial,Helvetica,sans-serif; font-size:10px; color:rgba(255,255,255,0.45); letter-spacing:0.12em; }
+
+  /* Sender */
+  .sender-wrap { padding:24px 40px 0; background:#fff; }
+  .sender-card { border-left:4px solid #D9EE55; background:#F7F7F7; padding:16px 18px; }
+  .sender-label { font-family:Arial,Helvetica,sans-serif; font-size:9px; font-weight:800; letter-spacing:0.28em; text-transform:uppercase; color:#476BDC; margin-bottom:8px; }
+  .sender-name { font-family:Georgia,'Times New Roman',serif; font-size:16px; color:#1F2285; font-weight:bold; line-height:1.2; }
+  .sender-title { font-family:Arial,Helvetica,sans-serif; font-size:11px; color:#888; margin-top:3px; }
+
+  /* Outlook VML fallback for round photo - we use border-radius with VML workaround */
+  .photo-round { border-radius:50%; display:block; overflow:hidden; }
+
+  .lime-divider { height:3px; background:#D9EE55; margin:24px 40px 0; }
+
+  /* Body */
+  .body-content { padding:28px 40px; }
+  .eyebrow { font-family:Arial,Helvetica,sans-serif; font-size:9px; font-weight:800; letter-spacing:0.28em; text-transform:uppercase; color:#476BDC; margin-bottom:5px; }
+  .eyebrow-rule { width:20px; height:2px; background:#D9EE55; margin-bottom:8px; }
+  .pull-quote { border-left:4px solid #D9EE55; padding:12px 16px; margin:0 0 22px; background:#F7F7F7; }
+  .pull-quote p { font-family:Georgia,'Times New Roman',serif; font-size:15px; font-style:italic; color:#444; line-height:1.65; }
+  .body-copy { font-family:Georgia,'Times New Roman',serif; font-size:16px; color:#232323; line-height:1.8; margin-bottom:14px; }
+  .sub-heading { font-family:Georgia,'Times New Roman',serif; font-size:16px; font-weight:bold; color:#1F2285; margin:24px 0 8px; }
+  .section-divider { height:3px; background:#D9EE55; margin:28px 0; }
+
+  /* Infographic containers: full bleed to 40px gutters, matching body-content */
+  .infographic-wrap { padding:0 40px 28px; }
+
+  /* Stat block dark */
+  .stat-block-dark { background:#1F2285; padding:28px 24px; margin-bottom:28px; }
+  .stat-block-label { font-family:Arial,Helvetica,sans-serif; font-size:9px; font-weight:800; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:16px; }
+  .stat-number { font-family:Georgia,'Times New Roman',serif; font-size:38px; font-style:italic; color:#D9EE55; line-height:1; margin-bottom:6px; }
+  .stat-label { font-family:Arial,Helvetica,sans-serif; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:rgba(255,255,255,0.45); line-height:1.4; }
+
+  /* Tracking */
+  .tracking-item { border-left:4px solid #D9EE55; padding:12px 16px; margin-bottom:10px; background:#fff; border:0.5px solid #E8E8E8; border-left:4px solid #D9EE55; }
+  .tracking-label { font-family:Arial,Helvetica,sans-serif; font-size:9px; font-weight:800; letter-spacing:0.22em; text-transform:uppercase; color:#476BDC; margin-bottom:4px; }
+  .tracking-copy { font-family:Georgia,'Times New Roman',serif; font-size:14px; color:#444; line-height:1.55; }
+
+  /* CTA */
+  .cta-block { background:#1F2285; padding:32px 40px; text-align:center; }
+  .cta-eyebrow { font-family:Arial,Helvetica,sans-serif; font-size:9px; font-weight:800; letter-spacing:0.28em; text-transform:uppercase; color:rgba(255,255,255,0.45); margin-bottom:10px; }
+  .cta-headline { font-family:Georgia,'Times New Roman',serif; font-size:20px; font-style:italic; color:#ffffff; margin-bottom:8px; line-height:1.3; }
+  .cta-sub { font-family:Georgia,'Times New Roman',serif; font-size:14px; color:rgba(255,255,255,0.65); margin-bottom:24px; line-height:1.55; }
+  .cta-button { display:inline-block; background:#D9EE55; color:#1F2285 !important; font-family:Arial,Helvetica,sans-serif; font-size:11px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; text-decoration:none; padding:14px 32px; border-radius:2px; }
+
+  /* Footer */
+  .footer { background:#F7F7F7; border-top:3px solid #D9EE55; padding:24px 40px; }
+  .footer-sig { font-family:Georgia,'Times New Roman',serif; font-size:13px; font-style:italic; color:#444; margin-bottom:10px; }
+  .footer-copy { font-family:Arial,Helvetica,sans-serif; font-size:11px; color:#999; line-height:1.7; }
+  .footer-copy a { color:#476BDC; text-decoration:none; }
+
+  /* MOBILE */
+  @media only screen and (max-width:620px) {
+    .email-container { width:100% !important; }
+    .body-content, .header, .footer, .cta-block, .logo-bar, .sender-wrap { padding-left:20px !important; padding-right:20px !important; }
+    .lime-divider { margin-left:20px !important; margin-right:20px !important; }
+    .infographic-wrap { padding-left:20px !important; padding-right:20px !important; }
+    .header-title { font-size:20px !important; }
+    .stat-number { font-size:28px !important; }
+    /* SVG infographics scale via viewBox + width:100% */
+    .infographic-svg { width:100% !important; height:auto !important; }
+    /* Mobile stat block stacks */
+    .stat-cell-mobile { display:block !important; width:100% !important; border-right:none !important; border-bottom:1px solid rgba(217,238,85,0.15) !important; padding:12px 0 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="email-wrapper">
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td align="center">
+<table class="email-container" width="640" cellpadding="0" cellspacing="0" role="presentation">
+
+  <!-- LOGO BAR: white bg so logo always visible, even in dark mode clients -->
+  <tr><td class="logo-bar">
+    <!--[if mso]><table><tr><td style="background:#ffffff;padding:0;"><![endif]-->
+    <img src="data:image/jpeg;base64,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" alt="Minerra Health" width="150" style="display:block;" />
+    <!--[if mso]></td></tr></table><![endif]-->
+  </td></tr>
+
+  <!-- NAVY HEADER -->
+  <tr><td class="header">
+    <div class="header-eyebrow">Field Report</div>
+    <div class="header-rule"></div>
+    <div class="header-title">The GLP-1 Coverage Fracture:<br/>What It Means for Obesity Care Infrastructure</div>
+    <div class="header-meta">ISSUE 01 &nbsp;&middot;&nbsp; JUNE 2026 &nbsp;&middot;&nbsp; MONTHLY STRATEGIC INTELLIGENCE FOR OBESITY CARE LEADERS</div>
+  </td></tr>
+
+  <!-- SENDER CARD WITH PHOTO -->
+  <tr><td class="sender-wrap">
+    <div class="sender-card">
+      <table cellpadding="0" cellspacing="0" role="presentation" width="100%"><tr>
+        <td style="width:60px;vertical-align:middle;padding-right:16px;">
+          <!--[if mso]>
+          <v:oval xmlns:v="urn:schemas-microsoft-com:vml" style="width:48px;height:48px;" strokecolor="none">
+            <v:fill type="frame" src="" color="#1F2285"/>
+          </v:oval>
+          <![endif]-->
+          <!--[if !mso]><!-->
+          <img src="data:image/jpeg;base64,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" alt="Christina Mohil" width="48" height="48"
+            style="border-radius:50%;display:block;width:48px;height:48px;object-fit:cover;" />
+          <!--<![endif]-->
+        </td>
+        <td style="vertical-align:middle;">
+          <div class="sender-label">From</div>
+          <div class="sender-name">Christina Mohil</div>
+          <div class="sender-title">Head of Sales, Minerra Health &nbsp;&middot;&nbsp; <a href="mailto:cmohil@twenty30.health" style="color:#476BDC;text-decoration:none;">cmohil@twenty30.health</a></div>
+        </td>
+      </tr></table>
+    </div>
+  </td></tr>
+  <tr><td><div class="lime-divider"></div></td></tr>
+
+  <!-- BODY OPEN -->
+  <tr><td class="body-content">
+
+    <div class="pull-quote">
+      <p>The conversation about medication is dominating the room. The operational conversation hasn’t started yet. That’s the gap.</p>
+    </div>
+
+    <div class="eyebrow-rule"></div>
+    <div class="eyebrow">The Market Moment</div>
+    <p class="body-copy">The obesity care market in mid-2026 is defined by a single tension: enormous clinical demand meeting a fractured, inconsistent coverage environment. GLP-1 medications, projected to anchor a $66 billion market by 2035, are simultaneously the most talked-about therapeutic advance in metabolic medicine and the most operationally complex benefit decision facing health systems, payers, and employers right now.</p>
+    <p class="body-copy">Business Group on Health’s 2026 employer survey captures the scale: GLP-1 costs are the <strong>number one concern</strong> for large employer benefit leaders heading into the second half of the year. In Mercer’s Survey on Health and Benefits Strategies for 2026, <strong>77% of large employers</strong> with 500+ employees say managing GLP-1 costs is extremely or very important.</p>
+    <p class="body-copy">Coverage is fragmenting rather than consolidating. As of January 2026, only 13 states cover GLP-1 medications for obesity, and four states have eliminated coverage entirely. The Medicare GLP-1 Bridge covers Part D beneficiaries July 2026 to December 2027, a short-term measure that buys time but does not resolve the long-term question. The result: patients are caught in an access gap that is widening, not narrowing.</p>
+
+  </td></tr>
+
+  <!-- INFOGRAPHIC 1: COVERAGE LANDSCAPE
+       FIX: literal Unicode chars instead of HTML entities inside SVG
+       FIX: preserveAspectRatio + width:100% for mobile scaling
+       FIX: aligned to same 40px gutters as body-content via infographic-wrap -->
+  <tr><td class="infographic-wrap">
+    <svg class="infographic-svg" width="560" height="224" viewBox="0 0 560 224"
+      xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"
+      style="display:block;width:100%;height:auto;max-width:560px;">
+      <rect width="560" height="224" fill="#F7F7F7"/>
+      <rect width="4" height="224" fill="#D9EE55"/>
+      <rect x="20" y="16" width="20" height="2" fill="#D9EE55"/>
+      <text x="20" y="12" font-family="Arial,sans-serif" font-size="8" font-weight="800" fill="#476BDC" letter-spacing="2">U.S. GLP-1 COVERAGE LANDSCAPE: 2026</text>
+      <rect x="20" y="28" width="155" height="86" fill="#1F2285"/>
+      <text x="97" y="84" font-family="Georgia,serif" font-size="44" font-style="italic" fill="#D9EE55" text-anchor="middle">13</text>
+      <text x="97" y="104" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="rgba(255,255,255,0.5)" text-anchor="middle" letter-spacing="1">STATES COVERING GLP-1s</text>
+      <rect x="193" y="28" width="155" height="86" fill="#1F2285"/>
+      <text x="270" y="84" font-family="Georgia,serif" font-size="44" font-style="italic" fill="#D9EE55" text-anchor="middle">4</text>
+      <text x="270" y="104" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="rgba(255,255,255,0.5)" text-anchor="middle" letter-spacing="1">STATES ELIMINATED COVERAGE</text>
+      <rect x="366" y="28" width="174" height="86" fill="#1F2285"/>
+      <text x="453" y="76" font-family="Georgia,serif" font-size="32" font-style="italic" fill="#D9EE55" text-anchor="middle">77%</text>
+      <text x="453" y="96" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="rgba(255,255,255,0.5)" text-anchor="middle" letter-spacing="1">EMPLOYERS: GLP-1 COST</text>
+      <text x="453" y="108" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="rgba(255,255,255,0.5)" text-anchor="middle" letter-spacing="1">IS TOP CONCERN</text>
+      <rect x="20" y="130" width="520" height="42" fill="#ffffff" stroke="#E0E0E0" stroke-width="1"/>
+      <rect x="20" y="130" width="4" height="42" fill="#D9EE55"/>
+      <text x="36" y="147" font-family="Arial,sans-serif" font-size="9" font-weight="800" fill="#476BDC" letter-spacing="1.5">MEDICARE GLP-1 BRIDGE</text>
+      <text x="36" y="163" font-family="Georgia,serif" font-size="11" fill="#444">Part D coverage: Jul 2026 to Dec 2027 · Short-term demonstration only; long-term unresolved</text>
+      <text x="20" y="210" font-family="Arial,sans-serif" font-size="9" fill="#aaa">Sources: Business Group on Health 2026 · Mercer Survey on Health &amp; Benefits Strategies 2026 · CMS</text>
+    </svg>
+  </td></tr>
+
+  <!-- OPERATIONAL -->
+  <tr><td class="body-content" style="padding-top:0;">
+    <div class="section-divider"></div>
+    <div class="eyebrow-rule"></div>
+    <div class="eyebrow">What This Means Operationally</div>
+    <p class="body-copy">Here’s what the coverage fracture actually produces at the health system and employer level, and why it matters for program design decisions being made right now.</p>
+    <div class="sub-heading">1. Patients don’t stop needing care when coverage lapses.</div>
+    <p class="body-copy">When GLP-1 access is disrupted, the underlying disease doesn’t resolve. Those patients resurface. Health systems with strong bariatric surgical navigation infrastructure are seeing increased referral complexity: patients who lost medication access now present with more advanced metabolic disease requiring coordinated surgical evaluation. Systems without that infrastructure are missing that demand entirely.</p>
+    <div class="sub-heading">2. Employers are moving toward structured programs but need operational partners.</div>
+    <p class="body-copy">Employers are no longer willing to write a blank check for medication access. They want coordinated care infrastructure, outcome accountability, and program-level ROI. The vendors and health systems that can demonstrate exactly that will capture a disproportionate share of the employer channel in the next 18 months.</p>
+    <div class="sub-heading">3. The BALANCE Model will raise the operational bar further.</div>
+    <p class="body-copy">CMS’s proposed framework for integrating GLP-1s into Medicare Part D permanently from January 2027 requires lifestyle support programs as a condition of ongoing coverage. If private payers follow, as they typically do, health systems will need demonstrable navigation and lifestyle support infrastructure to participate. Program directors are making those infrastructure investments now.</p>
+  </td></tr>
+
+  <!-- INFOGRAPHIC 2: COORDINATION GAP
+       FIX: literal Unicode arrow → instead of &rarr; in SVG
+       FIX: preserveAspectRatio + width:100%/height:auto for mobile -->
+  <tr><td class="infographic-wrap">
+    <svg class="infographic-svg" width="560" height="210" viewBox="0 0 560 210"
+      xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"
+      style="display:block;width:100%;height:auto;max-width:560px;">
+      <rect width="560" height="210" fill="#1F2285"/>
+      <defs>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(217,238,85,0.04)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="560" height="210" fill="url(#grid)"/>
+      <rect x="20" y="18" width="20" height="2" fill="#D9EE55"/>
+      <text x="20" y="14" font-family="Arial,sans-serif" font-size="8" font-weight="800" fill="rgba(255,255,255,0.5)" letter-spacing="2">THE COORDINATION GAP</text>
+      <!-- WITHOUT row -->
+      <text x="20" y="42" font-family="Arial,sans-serif" font-size="8" font-weight="800" fill="rgba(255,255,255,0.35)" letter-spacing="1.5">WITHOUT COORDINATION</text>
+      <rect x="20" y="50" width="100" height="36" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <text x="70" y="73" font-family="Arial,sans-serif" font-size="9" fill="rgba(255,255,255,0.6)" text-anchor="middle">GLP-1 Rx</text>
+      <text x="127" y="74" font-family="Arial,sans-serif" font-size="18" fill="rgba(255,255,255,0.2)" text-anchor="middle">→</text>
+      <rect x="136" y="50" width="110" height="36" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <text x="191" y="66" font-family="Arial,sans-serif" font-size="9" fill="rgba(255,255,255,0.6)" text-anchor="middle">Coverage Lapses</text>
+      <text x="191" y="79" font-family="Arial,sans-serif" font-size="8" fill="rgba(255,255,255,0.3)" text-anchor="middle">No pathway forward</text>
+      <text x="253" y="74" font-family="Arial,sans-serif" font-size="18" fill="rgba(255,255,255,0.2)" text-anchor="middle">→</text>
+      <rect x="262" y="50" width="138" height="36" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <text x="331" y="66" font-family="Arial,sans-serif" font-size="9" fill="rgba(255,255,255,0.6)" text-anchor="middle">Patient Lost to System</text>
+      <text x="331" y="79" font-family="Arial,sans-serif" font-size="8" fill="rgba(255,255,255,0.3)" text-anchor="middle">Advanced disease resurfaces</text>
+      <!-- WITH row -->
+      <text x="20" y="118" font-family="Arial,sans-serif" font-size="8" font-weight="800" fill="#D9EE55" letter-spacing="1.5">WITH MINERRA COORDINATION</text>
+      <rect x="20" y="126" width="100" height="36" fill="rgba(217,238,85,0.1)" stroke="#D9EE55" stroke-width="1"/>
+      <text x="70" y="149" font-family="Arial,sans-serif" font-size="9" fill="#fff" text-anchor="middle">GLP-1 Rx</text>
+      <text x="127" y="150" font-family="Arial,sans-serif" font-size="18" fill="#D9EE55" text-anchor="middle">→</text>
+      <rect x="136" y="126" width="100" height="36" fill="rgba(217,238,85,0.1)" stroke="#D9EE55" stroke-width="1"/>
+      <text x="186" y="142" font-family="Arial,sans-serif" font-size="9" fill="#fff" text-anchor="middle">Unified Intake</text>
+      <text x="186" y="155" font-family="Arial,sans-serif" font-size="8" fill="rgba(255,255,255,0.55)" text-anchor="middle">Triage + navigation</text>
+      <text x="243" y="150" font-family="Arial,sans-serif" font-size="18" fill="#D9EE55" text-anchor="middle">→</text>
+      <rect x="252" y="126" width="100" height="36" fill="rgba(217,238,85,0.1)" stroke="#D9EE55" stroke-width="1"/>
+      <text x="302" y="142" font-family="Arial,sans-serif" font-size="9" fill="#fff" text-anchor="middle">Right Pathway</text>
+      <text x="302" y="155" font-family="Arial,sans-serif" font-size="8" fill="rgba(255,255,255,0.55)" text-anchor="middle">Med or surgical</text>
+      <text x="359" y="150" font-family="Arial,sans-serif" font-size="18" fill="#D9EE55" text-anchor="middle">→</text>
+      <rect x="368" y="126" width="172" height="36" fill="#D9EE55"/>
+      <text x="454" y="142" font-family="Arial,sans-serif" font-size="9" font-weight="800" fill="#1F2285" text-anchor="middle">4:1 ROI · 26% Surgical Vol</text>
+      <text x="454" y="155" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="#1F2285" text-anchor="middle">Prisma Health: Proven Results</text>
+      <text x="280" y="200" font-family="Arial,sans-serif" font-size="9" fill="rgba(255,255,255,0.25)" text-anchor="middle">Minerra Health · minerrahealth.ai</text>
+    </svg>
+  </td></tr>
+
+  <!-- MINERRA PERSPECTIVE -->
+  <tr><td class="body-content" style="padding-top:0;">
+    <div class="section-divider"></div>
+    <div class="eyebrow-rule"></div>
+    <div class="eyebrow">The Minerra Perspective</div>
+    <p class="body-copy">At Minerra, we work directly with health system partners on exactly this infrastructure challenge. The question we hear most often is not “should we build an obesity program?” That decision has been made. The question is: <em>how do we build one that captures the full continuum, coordinates across medication and surgical pathways, and produces outcomes that justify the investment?</em></p>
+    <p class="body-copy">The evidence from our work at Prisma Health is instructive. A fully integrated obesity care infrastructure combining bariatric surgical navigation with medication management and unified intake produced a 4:1 three-year ROI and a 26% increase in surgical volume. Patients moved to surgery 2.5 months faster. Those aren’t marketing numbers. They’re the operational output of a system that treats obesity as a coordinated program rather than a series of disconnected clinical encounters.</p>
+    <p class="body-copy">The GLP-1 coverage fracture is not a reason to wait for the market to stabilize. It’s a reason to build the infrastructure that makes your program indispensable, regardless of what the coverage landscape looks like in 12 months.</p>
+  </td></tr>
+
+  <!-- STAT BLOCK DARK: aligned to same 40px gutters via infographic-wrap -->
+  <tr><td class="infographic-wrap">
+    <div class="stat-block-dark">
+      <div class="stat-block-label">Prisma Health: Proven in Practice</div>
+      <table cellpadding="0" cellspacing="0" role="presentation" width="100%"><tr>
+        <td class="stat-cell-mobile" style="text-align:center;padding:0 8px;border-right:1px solid rgba(217,238,85,0.15);vertical-align:top;">
+          <div class="stat-number">4:1</div>
+          <div class="stat-label">Three-Year ROI</div>
+        </td>
+        <td class="stat-cell-mobile" style="text-align:center;padding:0 8px;border-right:1px solid rgba(217,238,85,0.15);vertical-align:top;">
+          <div class="stat-number">26%</div>
+          <div class="stat-label">Surgical Volume Increase</div>
+        </td>
+        <td class="stat-cell-mobile" style="text-align:center;padding:0 8px;vertical-align:top;">
+          <div class="stat-number">2.5mo</div>
+          <div class="stat-label">Faster to Surgery</div>
+        </td>
+      </tr></table>
+    </div>
+  </td></tr>
+
+  <!-- Q3 TRACKING -->
+  <tr><td class="body-content" style="padding-top:0;">
+    <div class="eyebrow-rule"></div>
+    <div class="eyebrow">What We’re Tracking in Q3 2026</div>
+    <div style="margin-top:14px;">
+      <div class="tracking-item" style="margin-bottom:10px;">
+        <div class="tracking-label">BALANCE Model Implementation</div>
+        <div class="tracking-copy">How many Part D plans opt in by the fall deadline, and what lifestyle support requirements look like in practice.</div>
+      </div>
+      <div class="tracking-item" style="margin-bottom:10px;">
+        <div class="tracking-label">Employer Mid-Year Benefit Reviews</div>
+        <div class="tracking-copy">Whether large employers holding coverage decisions move ahead with structured obesity programs or continue to defer.</div>
+      </div>
+      <div class="tracking-item" style="margin-bottom:10px;">
+        <div class="tracking-label">Surgical Volume Trends</div>
+        <div class="tracking-copy">Whether systems with mature navigation infrastructure are seeing the referral uplift we’d expect, given medication access disruption.</div>
+      </div>
+      <div class="tracking-item">
+        <div class="tracking-label">State Medicaid Movement</div>
+        <div class="tracking-copy">Which states in the 37 currently without GLP-1 obesity coverage face the most political and budget pressure to act.</div>
+      </div>
+    </div>
+    <div style="margin-top:24px;padding:14px 18px;background:#F7F7F7;border-left:4px solid #D9EE55;">
+      <p style="font-family:Georgia,'Times New Roman',serif;font-size:14px;font-style:italic;color:#666;line-height:1.65;">The Minerra Field Report goes out monthly to obesity care executives, payers, and employer decision-makers. It’s an intelligence brief, not a marketing document; we welcome your thoughts. If a topic in this issue is relevant to a decision you’re working through, I’m happy to discuss further. Please reply directly to this email, or forward it to a colleague who’d find it useful.</p>
+    </div>
+  </td></tr>
+
+  <!-- CTA BLOCK -->
+  <tr><td class="cta-block">
+    <div class="cta-eyebrow">Speak with a Subject Matter Expert</div>
+    <div class="cta-headline">Is this relevant to a decision you’re working through?</div>
+    <div class="cta-sub">Our team works directly with health system executives, payers, and employer benefits leaders on obesity care infrastructure. We’re happy to talk through what this means for your program.</div>
+    <a href="mailto:cmohil@twenty30.health" class="cta-button">GET IN TOUCH →</a>
+  </td></tr>
+
+  <!-- FOOTER: photo removed to avoid repetition, keeping it clean -->
+  <tr><td class="footer">
+    <table cellpadding="0" cellspacing="0" role="presentation" width="100%"><tr>
+      <td style="width:52px;vertical-align:top;padding-right:14px;">
+        <!--[if !mso]><!-->
+        <img src="data:image/jpeg;base64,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" alt="Christina Mohil" width="40" height="40"
+          style="border-radius:50%;display:block;width:40px;height:40px;" />
+        <!--<![endif]-->
+      </td>
+      <td style="vertical-align:top;">
+        <p class="footer-sig">Christina Mohil, Head of Sales, Minerra Health</p>
+        <p class="footer-copy">
+          <a href="mailto:cmohil@twenty30.health">cmohil@twenty30.health</a> &nbsp;·&nbsp; <a href="https://minerrahealth.ai">minerrahealth.ai</a><br/>
+          Monthly strategic intelligence for obesity care leaders<br/><br/>
+          To unsubscribe, reply with “unsubscribe” in the subject line.
+        </p>
+      </td>
+    </tr></table>
+  </td></tr>
+
+</table>
+</td></tr></table>
+</div>
+</body>
+</html>
